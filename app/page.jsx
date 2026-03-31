@@ -1,58 +1,29 @@
 "use client";
 
 import { useState } from "react";
-import Mehndi from "@/templates/mehndi";
-import Barat from "@/templates/barat";
-import Walima from "@/templates/walima";
+import EditorSidebar from "@/components/EditorSidebar";
+import PreviewCanvas from "@/components/PreviewCanvas";
 
-export default function Page() {
-
-  const [selected, setSelected] = useState("mehndi");
-
-  const data = {
-    partner1: "Ali",
-    partner2: "Ayesha",
-    date: "12 May 2026",
+export default function Home() {
+  const [formData, setFormData] = useState({
+    partner1: "Ayesha",
+    partner2: "Ali",
+    date: "12 December 2026",
     time: "7:00 PM",
     venue: "Pearl Continental",
-    address: "Lahore",
-    rsvp: "0300-1234567"
-  };
-
-  const renderTemplate = () => {
-    switch (selected) {
-      case "mehndi":
-        return <Mehndi data={data} />;
-      case "barat":
-        return <Barat data={data} />;
-      case "walima":
-        return <Walima data={data} />;
-      default:
-        return <Mehndi data={data} />;
-    }
-  };
+    address: "Lahore, Pakistan",
+    rsvp: "+92 300 1234567",
+    accentColor: "#000000",
+    template: "minimalist",
+  });
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-gray-100 p-6">
+    <div className="flex min-h-screen">
+      {/* Sidebar */}
+      <EditorSidebar formData={formData} setFormData={setFormData} />
 
-      {/* BUTTONS */}
-      <div className="flex gap-4">
-        <button onClick={() => setSelected("mehndi")} className="px-4 py-2 bg-yellow-500 text-white rounded">
-          Mehndi
-        </button>
-
-        <button onClick={() => setSelected("barat")} className="px-4 py-2 bg-red-500 text-white rounded">
-          Barat
-        </button>
-
-        <button onClick={() => setSelected("walima")} className="px-4 py-2 bg-blue-500 text-white rounded">
-          Walima
-        </button>
-      </div>
-
-      {/* TEMPLATE RENDER */}
-      {renderTemplate()}
-
+      {/* Preview */}
+      <PreviewCanvas formData={formData} />
     </div>
   );
 }

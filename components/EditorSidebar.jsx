@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function EditorSidebar({ formData, setFormData }) {
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -28,31 +30,30 @@ export default function EditorSidebar({ formData, setFormData }) {
         />
       ))}
 
+      <button
+        type="button"
+        className="px-4 py-2 bg-black text-white rounded hover:bg-purple-800 transition"
+        onClick={() => document.getElementById('fileInput').click()}
+      >
+        Upload your own image
+      </button>
+
       <input
+        id="fileInput"
         type="file"
         accept="image/*"
+        className="hidden"
         onChange={(e) => {
-            const file = e.target.files[0];
-            if (file) {
+          const file = e.target.files[0];
+          if (file) {
             setFormData({
-                ...formData,
-                image: URL.createObjectURL(file),
+              ...formData,
+              image: URL.createObjectURL(file),
             });
-            }
+          }
         }}
-        />
+      />
 
-      {/* Color Picker */}
-      <div>
-        <label className="block text-sm mb-1">Accent Color</label>
-        <input
-          type="color"
-          name="accentColor"
-          value={formData.accentColor}
-          onChange={handleChange}
-          className="w-full h-10"
-        />
-      </div>
 
       {/* Template Selector */}
       <select
@@ -65,7 +66,16 @@ export default function EditorSidebar({ formData, setFormData }) {
         <option value="arch">Modern Arch</option>
         <option value="botanical">Botanical Sage</option>
         <option value="vellum">Romantic Vellum</option>
+        <option value="barat">Barat</option>
+        <option value="mehndi">Dholki</option>
+        <option value="walima">Walima</option>
       </select>
+
+      <Link href="/designs">
+        <button style={{ padding: "0.25rem 1rem", fontSize: "0.875rem", borderRadius: 6, border: "1px solid #d1d5db", background: "#f3f4f6", color: "#374151", cursor: "pointer", width: "100%" }}>
+          Preview All Designs
+        </button>
+      </Link>
     </div>
   );
 }

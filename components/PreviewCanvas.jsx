@@ -27,7 +27,7 @@ export default function PreviewCanvas({ formData }) {
       {/* Card */}
       <div
         ref={cardRef}
-        className="w-full max-w-md aspect-5/7 bg-white shadow-xl"
+        className="w-full max-w-md aspect-[5/7] bg-white shadow-xl"
       >
         <TemplateComponent data={formData} />
       </div>

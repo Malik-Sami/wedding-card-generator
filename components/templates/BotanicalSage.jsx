@@ -10,10 +10,10 @@ export default function BotanicalSage({ data }) {
       />
 
       {/* Soft overlay */}
-      <div className="absolute inset-0 bg-[#dfe8e1]/80"></div>
+      <div className="absolute inset-0 bg-[#dfe8e1]/50"></div>
 
       {/* Floral SVG Top */}
-      <div className="absolute top-0 left-0 w-full opacity-70">
+      <div className="absolute top-0 left-0 w-full opacity-100">
         <svg viewBox="0 0 500 150" className="w-full">
           <path
             d="M0,100 C150,0 350,200 500,100"
