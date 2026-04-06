@@ -4,7 +4,7 @@ export default function Walima({ data }) {
 
       <img
         src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc"
-        className="absolute inset-0 w-full h-full object-cover opacity-20"
+        className="absolute inset-0 w-full h-full object-cover opacity-60"
       />
 
       <div className="relative z-10 flex flex-col justify-center items-center text-center h-full px-6">
